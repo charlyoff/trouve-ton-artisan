@@ -1,6 +1,19 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+for (const width of [390, 1440]) {
+  test(`city filter at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/categorie/alimentation');
+    const filter = width < 768 ? page.getByRole('combobox', { name: 'Filtrer par ville' }) : page.getByRole('button', { name: 'Lyon (3)', exact: true });
+    await expect(filter).toBeVisible();
+    if (width < 768) await filter.selectOption('1'); else await filter.click();
+    await expect(page).toHaveURL(/city=1/);
+    await expect(page.locator('.artisan-card')).toHaveCount(3);
+    await expect(page.locator('.artisan-card').first()).toContainText('Lyon');
+  });
+}
+
 test('homepage, category filtering, literal search, detail, legal and 404', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.artisan-card')).toHaveCount(3);

@@ -1,5 +1,5 @@
 import { Component } from 'react';
-import { Link, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useApi } from './api.js';
 import { Header, Footer, ArtisanGrid, Loading, ErrorState, Breadcrumb, PageMeta, Rating, RouteFocus, legalPages } from './components.jsx';
 import ContactForm from './ContactForm.jsx';
@@ -18,14 +18,36 @@ function Listing() {
   const { slug } = useParams();
   const [params] = useSearchParams();
   const q = params.get('q') || '';
-  const endpoint = `/artisans${slug ? `?category=${encodeURIComponent(slug)}` : q ? `?q=${encodeURIComponent(q)}` : ''}`;
-  const result = useApi(endpoint);
+  const city = params.get('city') || '';
+  const query = new URLSearchParams(slug ? { category: slug } : q ? { q } : {});
+  const all = useApi(`/artisans${query.size ? `?${query}` : ''}`);
+  if (city && slug) query.set('city', city);
+  const endpoint = `/artisans${query.size ? `?${query}` : ''}`;
+  const filtered = useApi(city && slug ? endpoint : null);
+  const result = city && slug ? filtered : all;
+  const navigate = useNavigate();
+  const cities = [...(all.data || []).reduce((map, a) => {
+    const item = map.get(a.cityId) || { id: a.cityId, name: a.city, count: 0 };
+    item.count++; map.set(a.cityId, item); return map;
+  }, new Map()).values()].sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  function selectCity(id) {
+    const next = new URLSearchParams(params);
+    if (id) next.set('city', id); else next.delete('city');
+    navigate(`/categorie/${slug}${next.size ? `?${next}` : ''}`);
+  }
   if (slug && !categoryNames[slug]) return <NotFound />;
   const category = result.data?.[0]?.category || categoryNames[slug];
   const title = slug ? `Les artisans : ${category}` : q ? `Résultats pour « ${q} »` : 'Tous les artisans';
   return <div className="page-container content-page"><PageMeta title={title} description={`Découvrez les artisans ${category || 'de la région Auvergne-Rhône-Alpes'}, leurs spécialités, leurs notes et leurs coordonnées de contact.`} noindex={!!q} />
     <Breadcrumb><span aria-current="page">{category || 'Recherche'}</span></Breadcrumb>
     <div className="page-heading"><span className="eyebrow">UN SAVOIR-FAIRE PRÈS DE CHEZ VOUS</span><h1>{title}</h1><p>Choisissez un professionnel et découvrez comment il peut vous accompagner.</p></div>
+    {slug && cities.length > 0 && <fieldset className="city-filter"><legend>Filtrer par ville</legend>
+      <div className="city-pills">{[{ id: '', name: 'Toutes les villes', count: all.data.length }, ...cities].map(item =>
+        <button key={item.id} type="button" className="btn btn-outline-primary" aria-pressed={String(item.id) === city} onClick={() => selectCity(String(item.id))}>{item.name} ({item.count})</button>)}</div>
+      <select className="form-select city-select" aria-label="Filtrer par ville" value={city} onChange={e => selectCity(e.target.value)}>
+        {[{ id: '', name: 'Toutes les villes', count: all.data.length }, ...cities].map(item => <option key={item.id} value={item.id}>{item.name} ({item.count})</option>)}
+      </select>
+    </fieldset>}
     {result.loading ? <Loading /> : result.error ? <ErrorState {...result} /> : <><p className="result-count" role="status">{result.data.length} artisan{result.data.length > 1 ? 's' : ''} trouvé{result.data.length > 1 ? 's' : ''}</p>{result.data.length ? <ArtisanGrid artisans={result.data} headingLevel={2} /> : <div className="state-panel"><h2>Aucun artisan trouvé</h2><p>Essayez un autre nom ou explorez les catégories du menu.</p><Link to="/artisans" className="btn btn-primary">Voir tous les artisans</Link></div>}</>}
   </div>;
 }

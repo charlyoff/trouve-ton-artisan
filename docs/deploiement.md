@@ -24,4 +24,4 @@ docker compose up -d --build
 
 ## Email
 
-En local et tant qu'aucun SMTP n'est fourni, `MAIL_MODE=preview` garde une trace des messages sans envoyer d'email. Pour la production, passer a `MAIL_MODE=smtp` et renseigner `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` et `SMTP_PASS`.
+En local et tant qu'aucun SMTP n'est fourni, `MAIL_MODE=preview` garde une trace des messages sans envoyer d'email. Pour la production, passer a `MAIL_MODE=smtp` et renseigner `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` et `SMTP_PASSWORD`.

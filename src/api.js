@@ -16,6 +16,7 @@ export function useApi(url) {
   const [state, setState] = useState({ data: null, loading: true, error: null, url });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    if (!url) return;
     const controller = new AbortController();
     setState({ data: null, error: null, loading: true, url });
     request(url, { signal: controller.signal }).then(data => {
