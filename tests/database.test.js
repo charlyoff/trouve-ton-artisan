@@ -47,7 +47,7 @@ dbTest('runtime database account is read only', async () => {
   const connection = await connect();
   try {
     await assert.rejects(
-      () => connection.execute('UPDATE artisans SET city = city WHERE id = 1'),
+      () => connection.execute('UPDATE artisans SET is_top = is_top WHERE id = 1'),
       /command denied|UPDATE command denied|denied/i,
     );
   } finally {

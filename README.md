@@ -70,7 +70,7 @@ Le script `scripts/extract-sources.py` a servi a convertir les donnees du tableu
 - `API_KEY`: cle interne partagee entre la passerelle et l'API.
 - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`: acces lecture a la base.
 - `MAIL_MODE`: `preview` en local, `smtp` en production.
-- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`: configuration SMTP si l'envoi reel est active.
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`: configuration SMTP si l'envoi reel est active.
 
 En local, `MAIL_MODE=preview` cree des fichiers `.eml` dans `.local/mail-preview/` au lieu d'envoyer des emails reels.
 

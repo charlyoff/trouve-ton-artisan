@@ -32,6 +32,7 @@ export async function listArtisans(query) {
     where[Op.and] = sqlWhere(fn('INSTR', col('Artisan.name'), query.q), { [Op.gt]: 0 });
   }
   if (query.top) where.is_top = true;
+  if (query.city) where.city_id = query.city;
 
   const artisans = await Artisan.findAll({
     where,

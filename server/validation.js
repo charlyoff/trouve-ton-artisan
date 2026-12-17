@@ -14,6 +14,7 @@ export const searchSchema = z.object({
   q: z.string().trim().max(100).optional(),
   category: z.enum(['batiment', 'services', 'fabrication', 'alimentation']).optional(),
   top: z.enum(['true']).optional(),
+  city: z.enum(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']).transform(Number).optional(),
 }).strict();
 export const idSchema = z.string().regex(/^[1-9]\d{0,8}$/).transform(Number);
 

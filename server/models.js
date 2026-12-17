@@ -39,7 +39,7 @@ Artisan.belongsTo(City, { foreignKey: 'city_id', as: 'city' });
 // No sync/alter here: the API only reads the schema initialized by SQL scripts.
 export function serializeArtisan(model) {
   const a = model.toJSON();
-  return { id: a.id, name: a.name, rating: Number(a.rating), city: a.city.name, about: a.about,
+  return { id: a.id, name: a.name, rating: Number(a.rating), city: a.city.name, cityId: a.city.id, about: a.about,
     website: a.website, isTop: a.is_top, specialty: a.specialty.name,
     category: a.specialty.category.name, categorySlug: a.specialty.category.slug };
 }

@@ -140,3 +140,32 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .profile-title h1 { font-size: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+.city-filter {
+  margin: 1.5rem 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.city-filter legend {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.city-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.city-pills button[aria-pressed="true"] {
+  color: #fff;
+  background: #126080;
+}
+
+.city-select { display: none; }
+
+@media (max-width: 767px) {
+  .city-pills { display: none; }
+  .city-select { display: block; }
+}

@@ -71,5 +71,5 @@ gateway.get('/{*path}', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 gateway.use((error, _req, res, _next) => {
-  res.status(error.status === 413 ? 413 : error.status === 400 ? 400 : 503).json({ message: error.status === 413 ? 'Message trop volumineux.' : 'Le service est momentanément indisponible.' });
+  res.status(error.status === 413 ? 413 : error.status === 400 ? 400 : 503).json({ message: error.status === 413 ? 'Message trop volumineux.' : error.status === 400 ? 'Vérifiez les champs saisis.' : 'Le service est momentanément indisponible.' });
 });
